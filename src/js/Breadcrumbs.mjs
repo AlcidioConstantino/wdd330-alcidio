@@ -42,7 +42,7 @@ export default class Breadcrumbs {
     const list = document.createElement("ol");
     const categoryItem = document.createElement("li");
     const categoryLink = document.createElement("a");
-    categoryLink.href = `/product_listing/?category=${encodeURIComponent(category)}`;
+    categoryLink.href = `${import.meta.env.BASE_URL}product_listing/?category=${encodeURIComponent(category)}`;
     categoryLink.textContent = getCategoryLabel(category);
     categoryItem.append(categoryLink);
     list.append(categoryItem);
