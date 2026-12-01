@@ -3,15 +3,15 @@ import Breadcrumbs from "./Breadcrumbs.mjs";
 
 function imagePath(image) {
   if (!image) return "";
-  if (/^(https?:)?\/\//.test(image) || image.startsWith("/")) return image;
-  return `/${image.replace(/^\.\.\//, "")}`;
+  if (/^(https?:)?\/\//.test(image)) return image;
+  return `${import.meta.env.BASE_URL}${image.replace(/^(\.\.\/|\/)+/, "")}`;
 }
 
 const categoryImages = {
-  tents: "/images/noun_Tent_2517.svg",
-  backpacks: "/images/noun_Backpack_65884.svg",
-  "sleeping-bags": "/images/noun_Sleeping_Bag.svg",
-  hammocks: "/images/noun_Hammock.svg",
+  tents: `${import.meta.env.BASE_URL}images/noun_Tent_2517.svg`,
+  backpacks: `${import.meta.env.BASE_URL}images/noun_Backpack_65884.svg`,
+  "sleeping-bags": `${import.meta.env.BASE_URL}images/noun_Sleeping_Bag.svg`,
+  hammocks: `${import.meta.env.BASE_URL}images/noun_Hammock.svg`,
 };
 
 function productCardTemplate(product, category) {
@@ -20,7 +20,7 @@ function productCardTemplate(product, category) {
   const image = imagePath(product.Image) || categoryImages[category];
   const id = encodeURIComponent(product.Id);
   return `<li class="product-card">
-    <a href="/product_pages/?product=${id}&category=${encodeURIComponent(category)}">
+    <a href="${import.meta.env.BASE_URL}product_pages/?product=${id}&category=${encodeURIComponent(category)}">
       <img src="${image}" alt="${name}" />
       <h3 class="card__brand">${brand}</h3>
       <h2 class="card__name">${name}</h2>

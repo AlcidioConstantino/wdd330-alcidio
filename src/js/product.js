@@ -19,15 +19,15 @@ async function loadProductDetails() {
     const product = await dataSource.findProductById(productId);
     if (!product) throw new Error("Product not found");
     const categoryImages = {
-      tents: "/images/noun_Tent_2517.svg",
-      backpacks: "/images/noun_Backpack_65884.svg",
-      "sleeping-bags": "/images/noun_Sleeping_Bag.svg",
-      hammocks: "/images/noun_Hammock.svg",
+      tents: `${import.meta.env.BASE_URL}images/noun_Tent_2517.svg`,
+      backpacks: `${import.meta.env.BASE_URL}images/noun_Backpack_65884.svg`,
+      "sleeping-bags": `${import.meta.env.BASE_URL}images/noun_Sleeping_Bag.svg`,
+      hammocks: `${import.meta.env.BASE_URL}images/noun_Hammock.svg`,
     };
-    const image = product.Image?.startsWith("http") || product.Image?.startsWith("/")
+    const image = /^(https?:)?\/\//.test(product.Image || "")
       ? product.Image
       : product.Image
-        ? `/${product.Image.replace(/^\.\.\//, "")}`
+        ? `${import.meta.env.BASE_URL}${product.Image.replace(/^(\.\.\/|\/)+/, "")}`
         : categoryImages[product.Category] || categoryImages.tents;
     section.innerHTML = `<h3>${product.Brand?.Name || "Outdoor Gear"}</h3>
       <h2 class="divider">${product.NameWithoutBrand || product.Name}</h2>

@@ -3,6 +3,7 @@ import { cpSync } from "node:fs";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  base: "/wdd330-alcidio/",
   root: "src/",
   plugins: [
     {
@@ -21,6 +22,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "src/index.html"),
 productListing: resolve(__dirname, "src/product_listing/index.html"),
+        datasets: resolve(__dirname, "src/datasets.html"),
         productDetail: resolve(__dirname, "src/product_pages/index.html"),
         cart: resolve(__dirname, "src/cart/index.html"),
         checkout: resolve(__dirname, "src/checkout/index.html"),
